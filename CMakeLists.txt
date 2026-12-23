@@ -36,5 +36,7 @@ install(
   DIRECTORY config description launch worlds
   DESTINATION share/${PROJECT_NAME}
 )
-
+install(PROGRAMS scripts/move_cones.py
+  DESTINATION lib/${PROJECT_NAME})
+  
 ament_package()

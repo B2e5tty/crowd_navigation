@@ -1,0 +1,174 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="crowd_world">
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision"><geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry></collision>
+        <visual name="visual"><geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry></visual>
+      </link>
+    </model>
+
+<model name="cone_1">
+  <static>false</static>
+  <pose>2.5 0 0.15 0 0 0</pose>
+  <link name="link">
+    <inertial>
+      <mass>0.2</mass>
+      <inertia>
+        <ixx>0.00175</ixx> <iyy>0.00175</iyy> <izz>0.00049</izz>
+        <ixy>0</ixy> <ixz>0</ixz> <iyz>0</iyz>
+      </inertia>
+    </inertial>
+    <collision name="collision">
+      <geometry><cylinder><radius>0.07</radius><length>0.3</length></cylinder></geometry>
+    </collision>
+    <visual name="visual">
+      <geometry><cylinder><radius>0.07</radius><length>0.3</length></cylinder></geometry>
+      <material>
+        <ambient>1 0.4 0 1</ambient>
+        <diffuse>1 0.4 0 1</diffuse>
+      </material>
+    </visual>
+  </link>
+  <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl">
+</plugin>
+</model>
+<model name="cone_2">
+  <static>false</static>
+  <pose>2.5 2.5 0.15 0 0 0</pose>
+  <link name="link">
+    <inertial>
+      <mass>0.2</mass>
+      <inertia>
+        <ixx>0.00175</ixx> <iyy>0.00175</iyy> <izz>0.00049</izz>
+        <ixy>0</ixy> <ixz>0</ixz> <iyz>0</iyz>
+      </inertia>
+    </inertial>
+    <collision name="collision">
+      <geometry><cylinder><radius>0.07</radius><length>0.3</length></cylinder></geometry>
+    </collision>
+    <visual name="visual">
+      <geometry><cylinder><radius>0.07</radius><length>0.3</length></cylinder></geometry>
+      <material>
+        <ambient>1 0.4 0 1</ambient>
+        <diffuse>1 0.4 0 1</diffuse>
+      </material>
+    </visual>
+  </link>
+  <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl">
+</plugin>
+</model>
+<model name="cone_3">
+  <static>false</static>
+  <pose>0 2.5 0.15 0 0 0</pose>
+  <link name="link">
+    <inertial>
+      <mass>0.2</mass>
+      <inertia>
+        <ixx>0.00175</ixx> <iyy>0.00175</iyy> <izz>0.00049</izz>
+        <ixy>0</ixy> <ixz>0</ixz> <iyz>0</iyz>
+      </inertia>
+    </inertial>
+    <collision name="collision">
+      <geometry><cylinder><radius>0.07</radius><length>0.3</length></cylinder></geometry>
+    </collision>
+    <visual name="visual">
+      <geometry><cylinder><radius>0.07</radius><length>0.3</length></cylinder></geometry>
+      <material>
+        <ambient>1 0.4 0 1</ambient>
+        <diffuse>1 0.4 0 1</diffuse>
+      </material>
+    </visual>
+  </link>
+  <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl">
+</plugin>
+</model>
+<model name="cone_4">
+  <static>false</static>
+  <pose>-2.5 0 0.15 0 0 0</pose>
+  <link name="link">
+    <inertial>
+      <mass>0.2</mass>
+      <inertia>
+        <ixx>0.00175</ixx> <iyy>0.00175</iyy> <izz>0.00049</izz>
+        <ixy>0</ixy> <ixz>0</ixz> <iyz>0</iyz>
+      </inertia>
+    </inertial>
+    <collision name="collision">
+      <geometry><cylinder><radius>0.07</radius><length>0.3</length></cylinder></geometry>
+    </collision>
+    <visual name="visual">
+      <geometry><cylinder><radius>0.07</radius><length>0.3</length></cylinder></geometry>
+      <material>
+        <ambient>1 0.4 0 1</ambient>
+        <diffuse>1 0.4 0 1</diffuse>
+      </material>
+    </visual>
+  </link>
+  <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl">
+</plugin>
+</model>
+<model name="cone_5">
+  <static>false</static>
+  <pose>-2.5 -2.5 0.15 0 0 0</pose>
+  <link name="link">
+    <inertial>
+      <mass>0.2</mass>
+      <inertia>
+        <ixx>0.00175</ixx> <iyy>0.00175</iyy> <izz>0.00049</izz>
+        <ixy>0</ixy> <ixz>0</ixz> <iyz>0</iyz>
+      </inertia>
+    </inertial>
+    <collision name="collision">
+      <geometry><cylinder><radius>0.07</radius><length>0.3</length></cylinder></geometry>
+    </collision>
+    <visual name="visual">
+      <geometry><cylinder><radius>0.07</radius><length>0.3</length></cylinder></geometry>
+      <material>
+        <ambient>1 0.4 0 1</ambient>
+        <diffuse>1 0.4 0 1</diffuse>
+      </material>
+    </visual>
+  </link>
+  <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl">
+</plugin>
+</model>
+<model name="cone_6">
+  <static>false</static>
+  <pose>0 -2.5 0.15 0 0 0</pose>
+  <link name="link">
+    <inertial>
+      <mass>0.2</mass>
+      <inertia>
+        <ixx>0.00175</ixx> <iyy>0.00175</iyy> <izz>0.00049</izz>
+        <ixy>0</ixy> <ixz>0</ixz> <iyz>0</iyz>
+      </inertia>
+    </inertial>
+    <collision name="collision">
+      <geometry><cylinder><radius>0.07</radius><length>0.3</length></cylinder></geometry>
+    </collision>
+    <visual name="visual">
+      <geometry><cylinder><radius>0.07</radius><length>0.3</length></cylinder></geometry>
+      <material>
+        <ambient>1 0.4 0 1</ambient>
+        <diffuse>1 0.4 0 1</diffuse>
+      </material>
+    </visual>
+  </link>
+  <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl">
+</plugin>
+</model>
+  </world>
+</sdf>
