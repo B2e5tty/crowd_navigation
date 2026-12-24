@@ -16,13 +16,13 @@ def generate_launch_description():
                 )]), launch_arguments={'use_sim_time': 'true'}.items()
     )
 
-    # world = os.path.join(get_package_share_directory(package_name), 'worlds', 'crowd.world')
+    world = os.path.join(get_package_share_directory(package_name), 'worlds', 'empty.world')
 
     # Gazebo launch file
     gazebo = IncludeLaunchDescription(
                 PythonLaunchDescriptionSource([os.path.join(
                     get_package_share_directory('ros_gz_sim'), 'launch', 'gz_sim.launch.py')]),
-                    launch_arguments={'gz_args': '-r -v 4 empty.sdf'}.items()
+                    launch_arguments={'gz_args': f'-r -v 4 {world}'}.items()
              )
 
     # Run the spawner node from the gazebo_ros package
@@ -41,6 +41,7 @@ def generate_launch_description():
             '/tf@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V',
             '/joint_states@sensor_msgs/msg/JointState[gz.msgs.Model',
             '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock',
+            '/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan',
             '/model/cone_1/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist',
             '/model/cone_2/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist',
             '/model/cone_3/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist',
